@@ -1,0 +1,18 @@
+@startuml
+title Weapon State Diagram
+
+[*] --> Loaded: Mount
+
+Loaded --> Firing: Fire [rounds > 0]
+
+Firing --> Firing: Fire [rounds > 0]
+
+Reload --> Loaded: FinishReload
+
+Loaded --> [*]: DisMount
+
+Firing--> Reload :OutOfAmmo [rounds = 0]
+
+Firing--> [*]: DisMount
+
+@enduml
